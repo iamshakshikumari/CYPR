@@ -2534,8 +2534,8 @@
     ` : '';
 
     const mobileSettingsLinkHtml = userId ? `<a href="settings.html" class="${isActive('settings.html')}">Settings</a>` : '';
-    const userEmail = localStorage.getItem('cm_user_email') || '';
-    const isAdmin = userEmail === 'admin@cypr.local';
+    const userEmail = (window.CYPR_AUTH ? window.CYPR_AUTH.getItem('cm_user_email') : localStorage.getItem('cm_user_email')) || '';
+    const isAdmin = window.CYPR_AUTH ? window.CYPR_AUTH.isAdmin() : (userEmail === 'admin@cypr.local');
     const mobileAdminLinkHtml = (userId && isAdmin) ? `<a href="admin.html" class="${isActive('admin.html')}" style="color:var(--accent);font-weight:600;">Admin Panel</a>` : '';
 
     const homeTabHtml = userId ? `
@@ -3540,9 +3540,9 @@
         if (!tbUser.querySelector('.cm-dropdown-menu')) {
           const ddMenu = document.createElement('div');
           ddMenu.className = 'cm-dropdown-menu';
-          const userEmail = localStorage.getItem('cm_user_email') || '';
-          const userName = localStorage.getItem('cm_user_name') || 'User';
-          const isAdmin = userEmail === 'admin@cypr.local';
+          const userEmail = (window.CYPR_AUTH ? window.CYPR_AUTH.getItem('cm_user_email') : localStorage.getItem('cm_user_email')) || '';
+          const userName = (window.CYPR_AUTH ? window.CYPR_AUTH.getItem('cm_user_name') : localStorage.getItem('cm_user_name')) || 'User';
+          const isAdmin = window.CYPR_AUTH ? window.CYPR_AUTH.isAdmin() : (userEmail === 'admin@cypr.local');
 
           ddMenu.innerHTML = `
             <div class="cm-dropdown-header">

@@ -37,11 +37,29 @@
             'cm_session_token', 'userId', 'cypr_user_id', 'userName', 'userEmail',
             'cm_user_name', 'cm_user_email', 'cm_user_initials', 'cm_user_avatar',
             'cm_user_credits', 'cm_user_subscription', 'cm_user_score', 'cypr_notifications',
-            'cm_session_created_at', 'cm_last_activity', 'cm_remember_me'
+            'cm_session_created_at', 'cm_last_activity', 'cm_remember_me', 'cm_user_roles'
         ],
 
+        getItem: function(key) {
+            return sessionStorage.getItem(key) || localStorage.getItem(key);
+        },
+
+        isAdmin: function() {
+            const rawRoles = this.getItem('cm_user_roles');
+            if (rawRoles) {
+                try {
+                    const roles = JSON.parse(rawRoles);
+                    if (Array.isArray(roles) && roles.some(r => r === 'SUPER_ADMIN' || r === 'ADMIN' || r === 'ROLE_SUPER_ADMIN' || r === 'ROLE_ADMIN')) {
+                        return true;
+                    }
+                } catch (e) {}
+            }
+            const email = this.getItem('cm_user_email') || '';
+            return email === 'admin@cypr.local';
+        },
+
         getToken: function() {
-            return sessionStorage.getItem('cm_session_token') || localStorage.getItem('cm_session_token');
+            return this.getItem('cm_session_token');
         },
 
         decodeJwtPayload: function(token) {

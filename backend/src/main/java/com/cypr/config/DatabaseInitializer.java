@@ -142,7 +142,7 @@ public class DatabaseInitializer implements CommandLineRunner {
             }
             return;
         }
-        if (userRepository.findByEmailOrUsername(seedAdminEmail, seedAdminEmail).isEmpty()) {
+        if (userRepository.findByEmail(seedAdminEmail) == null && !userRepository.existsByUsername("admin")) {
             User admin = new User();
             admin.setName("Local Administrator");
             admin.setEmail(seedAdminEmail);

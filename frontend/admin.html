@@ -7967,13 +7967,16 @@
   <div class="toast-stack" id="toasts"></div>
 
   <script>
-    // Protect admin panel - only allow admins
+    // Protect admin panel - only allow admins (backend RBAC enforces authorization authoritatively)
     (function () {
-      const userEmail = localStorage.getItem('cm_user_email') || '';
-      const isAdmin = userEmail === 'admin@cypr.local';
-      if (!localStorage.getItem('userId') || !localStorage.getItem('cm_session_token') || !isAdmin) {
+      const uid = sessionStorage.getItem('userId') || localStorage.getItem('userId');
+      const tok = sessionStorage.getItem('cm_session_token') || localStorage.getItem('cm_session_token');
+      const isAdmin = window.CYPR_AUTH
+        ? window.CYPR_AUTH.isAdmin()
+        : ((sessionStorage.getItem('cm_user_email') || localStorage.getItem('cm_user_email') || '') === 'admin@cypr.local');
+      if (!uid || !tok || !isAdmin) {
         alert('Access Denied: Admin authorization required.');
-        window.location.href = localStorage.getItem('userId') ? 'dashboard.html' : 'login.html';
+        window.location.href = uid ? 'dashboard.html' : 'login.html';
       }
     })();
 

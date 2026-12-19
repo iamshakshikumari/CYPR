@@ -3,6 +3,7 @@ package com.cypr.service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.util.LinkedMultiValueMap;
@@ -48,11 +49,16 @@ public class CaptchaService {
             }
 
             HttpEntity<MultiValueMap<String, String>> request = new HttpEntity<>(body, headers);
-            ResponseEntity<Map> response = rest.postForEntity(VERIFY_URL, request, Map.class);
+            ResponseEntity<Map<String, Object>> response = rest.exchange(
+                    VERIFY_URL,
+                    HttpMethod.POST,
+                    request,
+                    new ParameterizedTypeReference<Map<String, Object>>() {}
+            );
 
             if (response.getStatusCode() == HttpStatus.OK && response.getBody() != null) {
                 Map<String, Object> respBody = response.getBody();
-                Boolean success = (Boolean) respBody.get("success");
+                Object success = respBody.get("success");
                 if (Boolean.TRUE.equals(success)) {
                     log.info("[CaptchaService] Token verification successful.");
                     return true;

@@ -247,9 +247,8 @@ public class UserController {
                         .body("This account uses Google/GitHub sign-in. Please log in with that provider.");
             }
 
-            // Verify password using BCrypt with a fallback check to support plaintext migration
-            if (passwordEncoder.matches(loginDetails.getPassword(), user.getPassword()) || 
-                user.getPassword().equals(loginDetails.getPassword())) {
+            // Verify password strictly using BCrypt
+            if (passwordEncoder.matches(loginDetails.getPassword(), user.getPassword())) {
 
                 // Block unverified accounts
                 if (!user.isEnabled()) {
@@ -298,8 +297,12 @@ public class UserController {
         String email = jwtUtil.extractEmail(refreshToken);
         
         if (userId != null && email != null) {
-            String newAccessToken = jwtUtil.generateToken(userId, email);
-            String newRefreshToken = jwtUtil.generateRefreshToken(userId, email);
+            User user = userRepository.findById(userId).orElse(null);
+            if (user == null || !user.isEnabled()) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Account is disabled or no longer exists");
+            }
+            String newAccessToken = jwtUtil.generateToken(userId, user.getEmail());
+            String newRefreshToken = jwtUtil.generateRefreshToken(userId, user.getEmail());
             
             return ResponseEntity.ok(Map.of(
                 "sessionToken", newAccessToken,
