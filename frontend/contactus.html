@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script src="assets/js/config.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — CYPR Tech</title>
+  <script src="assets/js/site-enhancements.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font: 'Outfit', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    .fu { animation: fadeUp .5s ease forwards; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── CONTACT SECTION ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-family: var(--mono);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .input-label {
+      font-family: var(--mono);
+      font-size: .65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--text-muted);
+    }
+    .input-field {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: var(--font);
+      font-size: .88rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .input-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(224, 90, 0, 0.15);
+    }
+    .input-field::placeholder { color: var(--text-muted); }
+    
+    /* ── OVERRIDE BROWSER AUTOFILL WHITE BOXES ── */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover, 
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active,
+    textarea:-webkit-autofill,
+    select:-webkit-autofill {
+      -webkit-text-fill-color: var(--text) !important;
+      -webkit-box-shadow: 0 0 0px 1000px var(--surface2) inset !important;
+      box-shadow: 0 0 0px 1000px var(--surface2) inset !important;
+      transition: background-color 5000s ease-in-out 0s !important;
+      color: var(--text) !important;
+    }
+    /* ── CUSTOM SELECT DROPDOWN (THEME HARMONIZED, NO EMOJIS) ── */
+    .custom-select-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .custom-select-trigger {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: var(--font);
+      font-size: .88rem;
+      color: var(--text-muted);
+      outline: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s;
+      text-align: left;
+    }
+    .custom-select-trigger.has-value {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .custom-select-trigger:focus,
+    .custom-select-wrap.open .custom-select-trigger {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(224, 90, 0, 0.15);
+    }
+    .custom-select-arrow {
+      color: var(--text-muted);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+    .custom-select-wrap.open .custom-select-arrow {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+    .custom-select-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .custom-select-wrap.open .custom-select-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .custom-select-option {
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .custom-select-option:hover {
+      background: var(--surface2);
+      color: var(--accent);
+    }
+    .custom-select-option.selected {
+      background: rgba(224, 90, 0, 0.1);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    
+    .response-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 99px;
+      font-family: var(--mono);
+      font-size: .68rem;
+      font-weight: 700;
+      color: #10b981;
+      margin-bottom: 20px;
+    }
+    .response-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+
+    .btn-submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      background: linear-gradient(135deg, #e05a00 0%, #ff6b00 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: .92rem;
+      border: none;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 18px rgba(224, 90, 0, 0.3);
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(224, 90, 0, 0.45);
+    }
+    .btn-submit:disabled { opacity: .5; pointer-events: none; }
+
+    .alert-error {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: 10px;
+      font-size: .82rem;
+      color: #ef4444;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+    }
+    .form-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 48px 24px;
+      gap: 14px;
+    }
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #10b981;
+    }
+    .form-success h3 { font-size: 1.2rem; font-weight: 800; color: var(--text); }
+    .form-success p { color: var(--text-muted); font-size: .88rem; max-width: 300px; line-height: 1.65; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 22px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all .2s ease;
+      margin-top: 6px;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Contact cards */
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: all .2s ease;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+    .contact-card:hover { border-color: var(--accent); transform: translateX(3px); }
+    .cc-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cc-body h4 { font-size: .88rem; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .cc-body p { font-family: var(--mono); font-size: .72rem; color: var(--text-muted); }
+    .cc-body span { font-size: .74rem; color: var(--text-muted); display: block; margin-top: 2px; }
+
+    /* FAQ items */
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      transition: border-color .2s;
+    }
+    .faq-item.open { border-color: var(--accent); }
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--surface2);
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: .86rem;
+      font-weight: 600;
+      gap: 10px;
+      transition: all .2s;
+    }
+    .faq-question:hover { color: var(--accent); }
+    .faq-chevron { flex-shrink: 0; width: 14px; height: 14px; color: var(--text-muted); transition: transform .3s; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); color: var(--accent); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .3s;
+      padding: 0 16px;
+      font-size: .84rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      background: var(--surface2);
+    }
+    .faq-item.open .faq-answer { max-height: 180px; padding: 12px 16px 16px; }
+
+    @media(max-width:900px){
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="grid-bg">
+
+  <div class="shell">
+    <aside class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar"></header>
+
+      <div class="page-content" style="padding-top: 36px;">
+        <div style="max-width: 1100px; margin: 0 auto; padding: 0 16px 60px;">
+
+          <!-- Header Section Title -->
+          <div style="margin-bottom: 28px;" class="fu d1">
+            <h1 style="font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); margin-bottom: 6px;">Contact Us</h1>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Have questions, feedback, or security inquiries? Reach out to the CYPR engineering team.</p>
+          </div>
+
+          <div class="contact-grid">
+            <!-- Form Card -->
+            <div class="card fu d2">
+              <div class="card-title">Send a Message</div>
+              <div id="formView">
+                <div class="response-badge">Avg. response within 24 hours</div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="input-label">First Name</label>
+                    <input type="text" class="input-field" id="firstName" placeholder="Pintu">
+                  </div>
+                  <div class="form-group">
+                    <label class="input-label">Last Name</label>
+                    <input type="text" class="input-field" id="lastName" placeholder="Kumar">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="input-label">Email Address</label>
+                  <input type="email" class="input-field" id="email" placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                  <label class="input-label">Subject</label>
+                  <div class="custom-select-wrap" id="subjectCustomSelect">
+                    <button type="button" class="custom-select-trigger" onclick="toggleSubjectDropdown(event)">
+                      <span id="subjectSelectedText">Select a topic…</span>
+                      <svg class="custom-select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="custom-select-menu" id="subjectMenu">
+                      <div class="custom-select-option" data-value="bug" onclick="selectSubjectOption('bug', 'Bug Report')">Bug Report</div>
+                      <div class="custom-select-option" data-value="feature" onclick="selectSubjectOption('feature', 'Feature Request')">Feature Request</div>
+                      <div class="custom-select-option" data-value="security" onclick="selectSubjectOption('security', 'Security Concern')">Security Concern</div>
+                      <div class="custom-select-option" data-value="collab" onclick="selectSubjectOption('collab', 'Collaboration')">Collaboration</div>
+                      <div class="custom-select-option" data-value="other" onclick="selectSubjectOption('other', 'General Inquiry')">General Inquiry</div>
+                    </div>
+                    <input type="hidden" id="subject" value="">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="input-label">Message</label>
+                  <textarea class="input-field" id="message" placeholder="Describe your issue or idea…" maxlength="1000"></textarea>
+                </div>
+                <div id="formError"></div>
+                <button class="btn-submit" id="submitBtn" onclick="handleSubmit()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  Send Message
+                </button>
+              </div>
+              <div class="form-success" id="successView">
+                <div class="success-icon">✓</div>
+                <h3>Message Sent!</h3>
+                <p>Thanks! We'll get back to you within 24 hours.</p>
+                <button class="btn-secondary" onclick="resetForm()">Send Another</button>
+              </div>
+            </div>
+
+            <!-- Right Info Cards -->
+            <div style="display:flex;flex-direction:column;gap:20px;" class="fu d3">
+              <div class="card">
+                <div class="card-title">Reach Us Directly</div>
+                <a href="mailto:support@cypr.local" class="contact-card">
+                  <div class="cc-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </div>
+                  <div class="cc-body"><h4>Email</h4><p>support@cypr.local</p><span>Best for detailed queries</span></div>
+                </a>
+                <a href="https://instagram.com/cyprtech" target="_blank" class="contact-card">
+                  <div class="cc-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  </div>
+                  <div class="cc-body"><h4>Instagram</h4><p>cyprtech</p><span>Updates & community</span></div>
+                </a>
+                <a href="https://github.com/iamvineetupadhyay/CYPR-TECH" target="_blank" class="contact-card">
+                  <div class="cc-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--text)"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  </div>
+                  <div class="cc-body"><h4>GitHub</h4><p>iamvineetupadhyay/CYPR-TECH</p><span>Issues & contributions</span></div>
+                </a>
+              </div>
+              
+              <div class="card">
+                <div class="card-title">Common Questions</div>
+                <div class="faq-item">
+                  <button class="faq-question" onclick="toggleFaq(this)">
+                    Is my data stored when I scan a URL?
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+                  </button>
+                  <div class="faq-answer">No. URLs are sent strictly for real-time analysis and are never stored in a persistent database.</div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-question" onclick="toggleFaq(this)">
+                    When will AI Guard launch?
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+                  </button>
+                  <div class="faq-answer">Model training and RAG evaluation are currently underway. It will launch on logged-in user dashboards first.</div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-question" onclick="toggleFaq(this)">
+                    Is CYPR Tech open source?
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+                  </button>
+                  <div class="faq-answer">Yes, our frontend and tools architecture are open source. GitHub issues and pull requests are welcome.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = window.CYPR_TECH_API_BASE !== undefined ? window.CYPR_TECH_API_BASE : '';
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    async function handleSubmit() {
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value.trim();
+      const errEl = document.getElementById('formError');
+      errEl.innerHTML = '';
+
+      if (!firstName || !lastName) return showErr('Please enter your full name.');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr('Please enter a valid email address.');
+      if (!subject) return showErr('Please select a subject.');
+      if (!message || message.length < 10) return showErr('Message must be at least 10 characters.');
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Sending…`;
+
+      try {
+        const response = await fetch(`${API_BASE}/api/user/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ firstName, lastName, email, subject, message })
+        });
+
+        if (response.ok) {
+          document.getElementById('formView').style.display = 'none';
+          const sv = document.getElementById('successView');
+          sv.style.display = 'flex';
+        } else {
+          const txt = await response.text();
+          showErr(txt || 'Failed to send message.');
+        }
+      } catch (err) {
+        console.error(err);
+        showErr('Network error occurred while sending message.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message`;
+      }
+    }
+
+    function toggleSubjectDropdown(e) {
+      e.stopPropagation();
+      const wrap = document.getElementById('subjectCustomSelect');
+      if (wrap) wrap.classList.toggle('open');
+    }
+
+    function selectSubjectOption(val, text) {
+      const hiddenInput = document.getElementById('subject');
+      const trigger = document.querySelector('.custom-select-trigger');
+      const selectedSpan = document.getElementById('subjectSelectedText');
+      const wrap = document.getElementById('subjectCustomSelect');
+
+      if (hiddenInput) hiddenInput.value = val;
+      if (selectedSpan) selectedSpan.textContent = text;
+      if (trigger) trigger.classList.add('has-value');
+
+      document.querySelectorAll('.custom-select-option').forEach(opt => {
+        opt.classList.toggle('selected', opt.getAttribute('data-value') === val);
+      });
+
+      if (wrap) wrap.classList.remove('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('subjectCustomSelect');
+      if (wrap && !wrap.contains(e.target)) {
+        wrap.classList.remove('open');
+      }
+    });
+
+    function showErr(msg) {
+      document.getElementById('formError').innerHTML = `<div class="alert-error"><span>⚠</span> ${msg}</div>`;
+    }
+
+    function resetForm() {
+      ['firstName','lastName','email','message'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('subject').value = '';
+      const selectedSpan = document.getElementById('subjectSelectedText');
+      if (selectedSpan) selectedSpan.textContent = 'Select a topic…';
+      const trigger = document.querySelector('.custom-select-trigger');
+      if (trigger) trigger.classList.remove('has-value');
+      document.querySelectorAll('.custom-select-option').forEach(opt => opt.classList.remove('selected'));
+      document.getElementById('formError').innerHTML = '';
+      document.getElementById('formView').style.display = 'block';
+      document.getElementById('successView').style.display = 'none';
+    }
+
+    const style = document.createElement('style');
+    style.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

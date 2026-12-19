@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <script src="assets/js/config.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — CYPR Tech</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/site-enhancements.js"></script>
+    <!-- Optional CAPTCHA: disabled by default in local mode unless configured via window.CYPR_TURNSTILE_SITE_KEY -->
+
+    <style>
+        body {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ── LEFT PANEL ── */
+        .auth-left {
+            width: 46%;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 52px;
+        }
+
+        .auth-left-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .auth-left-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(0, 212, 255, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 212, 255, 0.025) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .orb-l {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(0, 255, 136, 0.05);
+            filter: blur(80px);
+            top: 100px;
+            right: -80px;
+        }
+
+        .auth-brand {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--accent);
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .auth-brand span {
+            color: var(--green);
+        }
+
+        .auth-left-body {
+            position: relative;
+            z-index: 2;
+        }
+
+        .auth-left-body h2 {
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+
+        .auth-left-body h2 em {
+            font-style: normal;
+            color: var(--green);
+        }
+
+        .auth-left-body p {
+            color: var(--text-dim);
+            line-height: 1.75;
+            margin-bottom: 36px;
+        }
+
+        /* Checklist */
+        .perks {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .perk {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .perk-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--green-dim);
+            border: 1px solid rgba(0, 255, 136, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.65rem;
+            color: var(--green);
+        }
+
+        /* Steps indicator */
+        .steps-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            margin-top: 40px;
+        }
+
+        .step-ind {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .step-ind-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--border2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .step-ind-dot.active {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+            color: var(--accent);
+        }
+
+        .step-ind-dot.done {
+            border-color: var(--green);
+            background: var(--green-dim);
+            color: var(--green);
+        }
+
+        .step-ind-label {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .step-ind.active .step-ind-label {
+            color: var(--accent);
+        }
+
+        .step-line {
+            flex: 1;
+            height: 2px;
+            background: var(--border);
+            margin: 0 8px;
+            margin-bottom: 20px;
+            transition: background 0.3s;
+        }
+
+        .step-line.done {
+            background: var(--green);
+        }
+
+        .auth-left-foot {
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        /* ── RIGHT PANEL ── */
+        .auth-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+            overflow-y: auto;
+        }
+
+        .auth-form-wrap {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .auth-form-top {
+            margin-bottom: 32px;
+        }
+
+        .auth-form-top h1 {
+            font-family: var(--font-display);
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .auth-form-top p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .auth-form-top a {
+            color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            width: 16px;
+            height: 16px;
+        }
+
+        .input-wrap .input-field {
+            padding-left: 44px;
+        }
+
+        .input-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        /* Real-time Username Availability Status Badge */
+        .username-status-badge {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%) scale(0.95);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.73rem;
+            font-weight: 600;
+            font-family: var(--font-mono, monospace);
+            letter-spacing: 0.02em;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .username-status-badge.visible {
+            opacity: 1;
+            transform: translateY(-50%) scale(1);
+        }
+
+        .username-status-badge.checking {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.35);
+            color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+        }
+
+        .username-status-badge.available {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.4);
+            color: #00ff88;
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.25);
+        }
+
+        .username-status-badge.taken {
+            background: rgba(255, 77, 106, 0.1);
+            border: 1px solid rgba(255, 77, 106, 0.4);
+            color: #ff4d6a;
+            box-shadow: 0 0 12px rgba(255, 77, 106, 0.25);
+        }
+
+        .username-status-badge.invalid {
+            background: rgba(255, 184, 0, 0.1);
+            border: 1px solid rgba(255, 184, 0, 0.4);
+            color: #ffb800;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .checking .badge-dot {
+            background: #00d4ff;
+            animation: pulseGlow 1.2s infinite ease-in-out;
+        }
+
+        .available .badge-dot {
+            background: #00ff88;
+            box-shadow: 0 0 6px #00ff88;
+        }
+
+        .taken .badge-dot {
+            background: #ff4d6a;
+            box-shadow: 0 0 6px #ff4d6a;
+        }
+
+        .invalid .badge-dot {
+            background: #ffb800;
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.25);
+            }
+        }
+
+        .username-hint-text {
+            font-size: 0.78rem;
+            margin-top: 6px;
+            color: var(--text-dim, #8a99ad);
+            min-height: 18px;
+            transition: all 0.2s ease;
+        }
+
+        .form-row2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        /* Password strength mini bar */
+        .pwd-strength {
+            margin-top: 8px;
+        }
+
+        .pwd-strength-bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 100px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .pwd-strength-fill {
+            height: 100%;
+            border-radius: 100px;
+            transition: width 0.4s, background 0.4s;
+            width: 0%;
+        }
+
+        .pwd-strength-text {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        /* Terms */
+        .terms-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .terms-row input {
+            accent-color: var(--accent);
+            width: 15px;
+            height: 15px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .terms-row label {
+            font-size: 0.83rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        .terms-row a {
+            color: var(--accent);
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 14px;
+            font-size: 0.85rem;
+        }
+
+        .form-msg {
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            display: none;
+            margin-bottom: 16px;
+        }
+
+        .form-msg.error {
+            background: var(--red-dim);
+            color: var(--red);
+            border: 1px solid rgba(255, 77, 109, 0.2);
+        }
+
+        .form-msg.success {
+            background: var(--green-dim);
+            color: var(--green);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .btn-spinner {
+            display: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(3, 6, 8, 0.3);
+            border-top-color: #030608;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider-text {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        .social-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .social-btn:hover {
+            border-color: var(--border2);
+            color: var(--text);
+            background: var(--surface3);
+        }
+
+        .social-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.88rem;
+            color: var(--text-dim);
+        }
+
+        .auth-switch a {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+            .auth-left {
+                display: none;
+            }
+
+            body {
+                justify-content: center;
+                align-items: flex-start;
+                padding: 20px;
+            }
+
+            .auth-right {
+                padding: 20px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-row2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .step-line {
+            transition: background 0.4s ease;
+            /* Line smooth green hogi */
+        }
+
+        .step-ind-dot {
+            transition: all 0.3s ease;
+            /* Colors smooth change honge */
+        }
+    </style>
+</head>
+
+<body class="grid-bg">
+    <div class="orb orb-1"></div>
+
+    <!-- LEFT -->
+    <div class="auth-left">
+        <div class="auth-left-bg">
+            <div class="orb-l"></div>
+        </div>
+        <a href="signup.html" class="auth-brand">CYPR</a>
+        <div class="auth-left-body">
+            <h2>Join <em>CYPR</em></h2>
+            <p>Sign up for free and unlock instant access to real-time threat detection, your personal safe score, and
+                complete scan history And Many More Features.</p>
+            <div class="perks">
+                <div class="perk">
+                    <div class="perk-check">✓</div> URL Scans & Password Checks
+                </div>
+                <div class="perk">
+                    <div class="perk-check">✓</div>Personal Safe Score Dashboard
+                </div>
+                <div class="perk">
+                    <div class="perk-check">✓</div>Full Scan History & Top Tools Tracker
+                </div>
+                <div class="perk">
+                    <div class="perk-check">✓</div>Powered by Vajra Engine -by CYPR and VirusTotal (70+ AV engines)
+                </div>
+            </div>
+            <div class="steps-indicator">
+                <div class="step-ind active" id="si1">
+                    <div class="step-ind-dot active">1</div>
+                    <div class="step-ind-label">Sign Up</div>
+                </div>
+                <div class="step-line" id="sl1"></div>
+                <div class="step-ind" id="si2">
+                    <div class="step-ind-dot">2</div>
+                    <div class="step-ind-label">Personalize</div>
+                </div>
+                <div class="step-line" id="sl2"></div>
+                <div class="step-ind" id="si3">
+                    <div class="step-ind-dot">3</div>
+                    <div class="step-ind-label">Finish</div>
+                </div>
+            </div>
+        </div>
+        <div class="auth-left-foot">© 2025 CYPR Tech. Built to protect.</div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="auth-right">
+        <div class="auth-form-wrap fade-up d1">
+
+            <div class="auth-form-top">
+                <h1 id="stepTitle">Sign Up</h1>
+                <p id="stepSubTitle">Already a user? <a href="login.html">Sign In</a></p>
+            </div>
+
+            <div class="form-msg" id="formMsg"></div>
+
+            <div id="step1Fields">
+                <div class="social-btns">
+                    <button class="social-btn" id="googleSignupBtn" onclick="oauthRedirect('google')">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#4285F4"
+                                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                            <path fill="#34A853"
+                                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                            <path fill="#FBBC05"
+                                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                            <path fill="#EA4335"
+                                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                        </svg>
+                        Continue with Google
+                    </button>
+                    <button class="social-btn" id="githubSignupBtn" onclick="oauthRedirect('github')">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                        </svg>
+                        Continue with GitHub
+                    </button>
+                </div>
+
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-text">or</div>
+                    <div class="divider-line"></div>
+                </div>
+
+                <div class="form-row2">
+                    <div class="form-group">
+                        <label class="input-label">First Name</label>
+                        <input type="text" class="input-field" id="firstName" placeholder="First Name">
+                    </div>
+                    <div class="form-group">
+                        <label class="input-label">Last Name</label>
+                        <input type="text" class="input-field" id="lastName" placeholder="Last Name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label">Email Address</label>
+                    <input type="email" class="input-field" id="email" placeholder="your@mail.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label">Phone Number</label>
+                    <input type="tel" class="input-field" id="phone" placeholder="12345 67890">
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label">Password</label>
+                    <input type="password" class="input-field" id="password" placeholder="Enter Your Password">
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label">Confirm Password</label>
+                    <input type="password" class="input-field" id="confirmPassword"
+                        placeholder="Confirm Your Password ">
+                </div>
+
+                <!-- CAPTCHA: disabled in local mode unless TURNSTILE_ENABLED=true and site key is configured -->
+                <div id="captchaWrap" style="display: none; justify-content: center; margin: 16px 0 8px;">
+                    <div class="cf-turnstile" data-sitekey="" data-theme="dark"></div>
+                </div>
+
+                <button class="btn btn-accent btn-full" onclick="validateAndGoToStep2()">Continue</button>
+            </div>
+
+            <div id="step2Fields" style="display: none;">
+                <div class="form-group">
+                    <label class="input-label">Set Username</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">@</span>
+                        <input type="text" class="input-field" id="username" placeholder="Get Your Username"
+                            style="padding-right: 130px;" oninput="handleUsernameTyping()">
+                        <div id="usernameStatusBadge" class="username-status-badge"></div>
+                    </div>
+                    <div id="usernameHint" class="username-hint-text">Choose a unique username (only letters,
+                        numbers,and
+                        _)
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label class="input-label">Upload A Profile Picture </label>
+                    <input type="file" id="profilePic" class="input-field" accept="image/*" style="padding: 10px;">
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label">Add Bio</label>
+                    <textarea class="input-field" id="bio" placeholder="Express Your Self To Everyone"
+                        style="height: 80px; padding: 12px;"></textarea>
+                </div>
+
+
+                <div class="terms-row">
+                    <input type="checkbox" id="terms">
+
+                    <label for="terms">I agree to the <a href="#"
+                            onclick="event.preventDefault(); showLegalModal('terms')">Terms of Service</a> and <a
+                            href="#" onclick="event.preventDefault(); showLegalModal('privacy')">Privacy
+                            Policy</a>. Your data is never sold.</label>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-ghost" style="flex: 1;" onclick="goToStep1()">← Back</button>
+                    <button class="btn btn-accent" style="flex: 2;" id="signupBtn" onclick="handleSignup()">
+                        <div class="btn-spinner" id="signupSpinner"></div>
+                        <span id="signupBtnText">Complete Signup</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="auth-switch">Need help? <a href="contactus.html">Contact Support</a></div>
+        </div>
+    </div>
+
+    <script>
+        let step1Data = {};
+
+        // ── DEV MODE: Hide CAPTCHA on localhost / file:// ──────────────────────
+        const isLocalDev = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+        if (isLocalDev) {
+            document.addEventListener('DOMContentLoaded', () => {
+                const wrap = document.getElementById('captchaWrap');
+                if (wrap) wrap.style.display = 'none';
+            });
+        }
+
+        function oauthRedirect(provider) {
+            // OAuth sign-up = same flow as sign-in (new users auto-created)
+            window.location.href = window.CYPR_TECH_API_BASE + '/api/oauth/' + provider + '/authorize';
+        }
+
+        function showMsg(type, text) {
+            const msg = document.getElementById('formMsg');
+            msg.className = `form-msg ${type}`;
+            msg.textContent = text;
+            msg.style.display = 'block';
+        }
+
+        function validateAndGoToStep2() {
+            const fn = document.getElementById('firstName').value.trim();
+            const ln = document.getElementById('lastName').value.trim();
+            const em = document.getElementById('email').value.trim();
+            const ph = document.getElementById('phone').value.trim();
+            const pw = document.getElementById('password').value;
+            const cp = document.getElementById('confirmPassword').value;
+
+            if (!fn || !ln || !em || !ph || !pw) return showMsg('error', '⚠ All fields are mandatory.');
+            if (pw !== cp) return showMsg('error', '⚠ Passwords do not match.');
+            if (pw.length < 8) return showMsg('error', '⚠ Password must be at least 8 characters.');
+
+            const isLocalDev = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+            if (!isLocalDev) {
+                let token = "";
+                try {
+                    if (window.turnstile) token = turnstile.getResponse();
+                } catch (e) { }
+                if (!token) {
+                    const el = document.querySelector('[name="cf-turnstile-response"]');
+                    if (el) token = el.value;
+                }
+                if (!token) {
+                    return showMsg('error', '⚠ Please verify the CAPTCHA before proceeding.');
+                }
+            }
+
+            // Save Data
+            step1Data = { name: fn + " " + ln, email: em, mobile: ph, password: pw };
+
+            // Section Toggle
+            document.getElementById('step1Fields').style.display = 'none';
+            document.getElementById('step2Fields').style.display = 'block';
+            document.getElementById('stepTitle').textContent = "Setup Profile";
+
+            // ── INDICATORS: Forward (1 -> 2) ──
+            // Step 1: Done (Green)
+            const dot1 = document.querySelector('#si1 .step-ind-dot');
+            if (dot1) { dot1.className = 'step-ind-dot done'; dot1.textContent = '✓'; }
+            const line1 = document.getElementById('sl1');
+            if (line1) line1.className = 'step-line done'; // Line becomes green
+
+            // Step 2: Active (Blue)
+            document.getElementById('si2').className = 'step-ind active';
+            const dot2 = document.querySelector('#si2 .step-ind-dot');
+            if (dot2) { dot2.className = 'step-ind-dot active'; dot2.textContent = '2'; }
+        }
+
+        function goToStep1() {
+            // Section Toggle
+            document.getElementById('step1Fields').style.display = 'block';
+            document.getElementById('step2Fields').style.display = 'none';
+            document.getElementById('stepTitle').textContent = "Create Account";
+
+            // ── INDICATORS: Backward (2 -> 1) ──
+            // Step 1: Back to Active (Blue)
+            const dot1 = document.querySelector('#si1 .step-ind-dot');
+            if (dot1) { dot1.className = 'step-ind-dot active'; dot1.textContent = '1'; }
+            const line1 = document.getElementById('sl1');
+            if (line1) line1.className = 'step-line'; // Line back to gray
+
+            // Step 2: Back to Inactive (Gray)
+            document.getElementById('si2').className = 'step-ind';
+            const dot2 = document.querySelector('#si2 .step-ind-dot');
+            if (dot2) { dot2.className = 'step-ind-dot'; dot2.textContent = '2'; }
+        }
+
+        async function handleSignup() {
+            const un = document.getElementById('username').value.trim();
+            const bio = document.getElementById('bio').value.trim();
+            const terms = document.getElementById('terms').checked;
+            const fileInput = document.getElementById('profilePic');
+
+            if (!un) return showMsg('error', '⚠ Please choose a unique username.');
+            if (!terms) return showMsg('error', '⚠ Please accept the Terms.');
+
+            const btn = document.getElementById('signupBtn');
+            btn.disabled = true;
+            document.getElementById('signupSpinner').style.display = 'block';
+            document.getElementById('signupBtnText').textContent = 'Creating account...';
+
+            // Using FormData because we might have a file
+            const formData = new FormData();
+            formData.append("name", step1Data.name);
+            formData.append("email", step1Data.email);
+            formData.append("password", step1Data.password);
+            formData.append("mobile", step1Data.mobile);
+            formData.append("username", un);
+            formData.append("bio", bio || "CyberSafe Explorer");
+
+            let turnstileToken = "";
+            try {
+                if (window.turnstile) {
+                    turnstileToken = turnstile.getResponse();
+                }
+            } catch (e) { }
+            if (!turnstileToken) {
+                const el = document.querySelector('[name="cf-turnstile-response"]');
+                if (el) turnstileToken = el.value;
+            }
+            formData.append("turnstileToken", turnstileToken);
+
+            if (fileInput && fileInput.files[0]) {
+                formData.append("profileImage", fileInput.files[0]);
+            }
+
+            try {
+                const response = await fetch((window.CYPR_TECH_API_BASE !== undefined ? window.CYPR_TECH_API_BASE : '') + '/api/user/register', {
+                    method: 'POST',
+                    body: formData // No headers needed for FormData
+                });
+
+                if (response.ok) {
+                    const savedUser = await response.json();
+                    showMsg('success', '✓ Account created successfully!');
+
+                    // Replace the form fields with a gorgeous premium verification advisory block
+                    const formWrap = document.querySelector('.auth-form-wrap');
+                    formWrap.innerHTML = `
+                    <div class="fade-up" style="text-align: center; padding: 20px 0;">
+                        <div style="font-size: 64px; margin-bottom: 24px; filter: drop-shadow(0 0 10px rgba(0, 255, 102, 0.45));">🛡️</div>
+                        <h1 style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 16px;">Verify Your Identity</h1>
+                        <p style="color: var(--text-dim); line-height: 1.8; font-size: 0.95rem; margin-bottom: 30px; max-width: 380px; margin-left: auto; margin-right: auto;">
+                            Namaste! We have dispatched a cryptographically secure verification link to <strong>${step1Data.email}</strong>. 
+                            Please check your inbox (and spam folder) and activate your account within <strong>30 minutes</strong> to access the security portal.
+                        </p>
+                        <div style="background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 30px; text-align: left;">
+                            <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 8px; font-family: var(--font-mono); text-transform: uppercase;">Next Steps</h4>
+                            <ol style="margin: 0; padding-left: 20px; font-size: 0.82rem; color: var(--text-dim); line-height: 1.65;">
+                                <li>Open your email inbox.</li>
+                                <li>Click the <strong>Verify Account</strong> button in the email.</li>
+                                <li>Return here and click the link below to sign in.</li>
+                            </ol>
+                        </div>
+                        <a href="login.html" class="btn btn-accent btn-full" style="display: block; text-align: center; text-decoration: none; padding: 14px 0; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.5px;">Go to Login</a>
+                    </div>
+                `;
+                } else {
+                    const errorText = await response.text();
+                    if (response.status === 409 || errorText.toLowerCase().includes("verification pending") || errorText.toLowerCase().includes("not verified")) {
+                        showMsg('error', 'Email registered but verification is pending. Redirecting...');
+                        setTimeout(() => {
+                            window.location.href = `verify-email.html?email=${encodeURIComponent(step1Data.email)}&pending=true`;
+                        }, 1500);
+                    } else {
+                        showMsg('error', errorText || '⚠ Registration failed. Username might be taken.');
+                        resetSignupBtn();
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+                const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+                if (isLocal) {
+                    showMsg('error', '⚠ Server is offline! Start your Spring Boot app.');
+                } else {
+                    showMsg('error', '⚠ Connection failed! The CYPR production server is unreachable. Check your network, VPN, or ad-blocker.');
+                }
+                resetSignupBtn();
+            }
+
+        }
+
+        function resetSignupBtn() {
+            document.getElementById('signupBtn').disabled = false;
+            document.getElementById('signupSpinner').style.display = 'none';
+            document.getElementById('signupBtnText').textContent = 'Complete Signup';
+        }
+
+
+        let usernameDebounceTimer = null;
+        let currentUsernameController = null;
+
+        function handleUsernameTyping() {
+            const input = document.getElementById('username');
+            const badge = document.getElementById('usernameStatusBadge');
+            const hint = document.getElementById('usernameHint');
+            const signupBtn = document.getElementById('signupBtn');
+            const un = input.value.trim();
+
+            if (usernameDebounceTimer) clearTimeout(usernameDebounceTimer);
+            if (currentUsernameController) currentUsernameController.abort();
+
+            if (!un) {
+                if (badge) { badge.className = 'username-status-badge'; badge.innerHTML = ''; }
+                if (hint) { hint.textContent = 'Choose a unique handle for your CYPR profile'; hint.style.color = ''; }
+                if (signupBtn) signupBtn.disabled = false;
+                return;
+            }
+
+            const validPattern = /^[a-zA-Z0-9_]+$/;
+            if (un.length < 3) {
+                if (badge) {
+                    badge.className = 'username-status-badge visible invalid';
+                    badge.innerHTML = '<span class="badge-dot"></span> Too short';
+                }
+                if (hint) { hint.textContent = 'Username must be at least 3 characters long.'; hint.style.color = '#ffb800'; }
+                if (signupBtn) signupBtn.disabled = true;
+                return;
+            }
+
+            if (!validPattern.test(un)) {
+                if (badge) {
+                    badge.className = 'username-status-badge visible invalid';
+                    badge.innerHTML = '<span class="badge-dot"></span> Invalid';
+                }
+                if (hint) { hint.textContent = 'Only letters, numbers, and underscores are allowed.'; hint.style.color = '#ffb800'; }
+                if (signupBtn) signupBtn.disabled = true;
+                return;
+            }
+
+            // Show Checking status while debouncing
+            if (badge) {
+                badge.className = 'username-status-badge visible checking';
+                badge.innerHTML = '<span class="badge-dot"></span> Checking...';
+            }
+            if (hint) { hint.textContent = 'Checking handle availability...'; hint.style.color = 'var(--text-dim)'; }
+
+            usernameDebounceTimer = setTimeout(async () => {
+                try {
+                    currentUsernameController = new AbortController();
+                    const response = await fetch(`${window.CYPR_TECH_API_BASE}/api/user/check-username?username=${encodeURIComponent(un)}`, {
+                        signal: currentUsernameController.signal
+                    });
+
+                    if (!response.ok) throw new Error('Check failed');
+
+                    const exists = await response.json();
+
+                    if (document.getElementById('username').value.trim() !== un) return;
+
+                    if (exists) {
+                        if (badge) {
+                            badge.className = 'username-status-badge visible taken';
+                            badge.innerHTML = '<span class="badge-dot"></span> Taken';
+                        }
+                        if (hint) { hint.textContent = 'This handle is already taken. Try adding numbers or underscores.'; hint.style.color = '#ff4d6a'; }
+                        if (signupBtn) signupBtn.disabled = true;
+                    } else {
+                        if (badge) {
+                            badge.className = 'username-status-badge visible available';
+                            badge.innerHTML = '<span class="badge-dot"></span> Available';
+                        }
+                        if (hint) { hint.textContent = 'Handle is unique and ready to secure.'; hint.style.color = '#00ff88'; }
+                        if (signupBtn) signupBtn.disabled = false;
+                    }
+                } catch (err) {
+                    if (err.name === 'AbortError') return;
+                    if (badge) {
+                        badge.className = 'username-status-badge visible invalid';
+                        badge.innerHTML = '<span class="badge-dot"></span> Unknown';
+                    }
+                    if (hint) { hint.textContent = 'Unable to verify handle availability right now.'; hint.style.color = 'var(--text-dim)'; }
+                    if (signupBtn) signupBtn.disabled = false;
+                }
+            }, 300);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.crt
+*.csr
+id_rsa*
+secrets/
+
+# Build Artifacts & Dependencies
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+node_modules/
+dist/
+build/
+
+# Database Dumps & Backups
+*.sql
+*.dump
+*.bak
+*.db
+*.sqlite*
+
+# Logs & Temp
+*.log
+logs/
+tmp/
+temp/
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local runtime data
+postgres_data/

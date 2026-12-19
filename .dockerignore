@@ -1,0 +1,21 @@
+# Exclude Git, environment files, secrets, and docs from Docker contexts
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.crt
+*.log
+*.sql
+*.dump
+*.bak
+README.md
+backend/target
+node_modules
+.idea
+.vscode
+.DS_Store

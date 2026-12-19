@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script src="assets/js/config.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — CYPR Tech</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/site-enhancements.js"></script>
+  <style>
+    body { display: flex; min-height: 100vh; }
+
+    /* ── LEFT PANEL ── */
+    .auth-left {
+      width: 52%; position: relative; overflow: hidden;
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 40px 60px;
+    }
+    .auth-left-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .auth-left-bg::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px); background-size: 40px 40px; }
+    .orb-left { position: absolute; width: 400px; height: 400px; border-radius: 50%; background: rgba(0,212,255,0.05); filter: blur(100px); top: -100px; right: -100px; }
+    .orb-left2 { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: rgba(0,255,136,0.04); filter: blur(80px); bottom: -50px; left: -50px; }
+
+    .auth-brand { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--accent); position: relative; z-index: 2; display: flex; align-items: center; gap: 8px; }
+    .auth-brand span { color: var(--green); }
+
+    .auth-left-content { position: relative; z-index: 2; }
+    .auth-left-content h2 { font-family: var(--font-display); font-size: 2.8rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 20px; }
+    .auth-left-content h2 em { font-style: normal; color: var(--accent); }
+    .auth-left-content p { color: var(--text-dim); line-height: 1.75; font-size: 1rem; margin-bottom: 40px; max-width: 380px; }
+
+    /* Features list */
+    .auth-features { display: flex; flex-direction: column; gap: 16px; }
+    .auth-feature { display: flex; align-items: flex-start; gap: 14px; }
+    .auth-feature-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--surface3); border: 1px solid var(--border2); color: var(--accent); }
+    .auth-feature-text h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 2px; }
+    .auth-feature-text p { font-size: 0.82rem; color: var(--text-dim); }
+
+    /* Score mini preview */
+    .score-preview { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-top: 40px; position: relative; z-index: 2; }
+    .score-preview-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .score-preview-title { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); }
+    .score-preview-num { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--green); }
+    .mini-bars { display: flex; flex-direction: column; gap: 8px; }
+    .mini-bar-row { display: flex; align-items: center; gap: 10px; }
+    .mini-bar-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); width: 110px; flex-shrink: 0; }
+    .mini-bar-track { flex: 1; height: 4px; background: var(--border2); border-radius: 100px; overflow: hidden; }
+    .mini-bar-fill { height: 100%; border-radius: 100px; }
+
+    .auth-left-foot { position: relative; z-index: 2; font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); }
+
+    /* ── RIGHT PANEL ── */
+    .auth-right { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+    .auth-form-wrap { width: 100%; max-width: 420px; }
+
+    .auth-form-top { margin-bottom: 36px; }
+    .auth-form-top h1 { font-family: var(--font-display); font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+    .auth-form-top p { color: var(--text-dim); font-size: 0.92rem; }
+    .auth-form-top a { color: var(--accent); }
+
+    .form-group { margin-bottom: 18px; }
+    .input-wrap { position: relative; }
+    .input-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; width: 16px; height: 16px; }
+    .input-wrap .input-field { padding-left: 44px; }
+    .input-toggle { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; font-size: 0.9rem; }
+
+    .form-row2 { display: flex; gap: 14px; }
+    .form-row2 .form-group { flex: 1; }
+
+    .form-footer { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .remember { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); cursor: pointer; }
+    .remember input { accent-color: var(--accent); width: 14px; height: 14px; }
+    .forgot { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); }
+
+    .btn-full { width: 100%; padding: 14px; font-size: 0.85rem; position: relative; overflow: hidden; }
+    .btn-full::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent); transform: translateX(-100%); transition: transform 0.5s; }
+    .btn-full:hover::after { transform: translateX(100%); }
+
+    .divider { display: flex; align-items: center; gap: 12px; margin: 24px 0; }
+    .divider-line { flex: 1; height: 1px; background: var(--border); }
+    .divider-text { font-family: var(--font-mono); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+
+    /* Social buttons */
+    .social-btns { display: flex; gap: 10px; }
+    .social-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); cursor: pointer; transition: all 0.2s; }
+    .social-btn:hover { border-color: var(--border2); color: var(--text); background: var(--surface3); }
+    .social-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .auth-switch { text-align: center; margin-top: 28px; font-size: 0.88rem; color: var(--text-dim); }
+    .auth-switch a { color: var(--accent); font-weight: 600; }
+
+    /* Error/Success states */
+    .form-msg { padding: 12px 16px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.78rem; display: none; margin-bottom: 16px; }
+    .form-msg.error { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,77,109,0.2); }
+    .form-msg.success { background: var(--green-dim); color: var(--green); border: 1px solid rgba(0,255,136,0.2); }
+
+    /* Loading spinner in btn */
+    .btn-spinner { display: none; width: 16px; height: 16px; border: 2px solid rgba(3,6,8,0.3); border-top-color: #030608; border-radius: 50%; animation: spin 0.8s linear infinite; }
+
+    @media (max-width: 900px) {
+      .auth-left { display: none; }
+      body { justify-content: center; align-items: center; padding: 20px; }
+      .auth-right { padding: 20px 0; }
+    }
+    @media (max-width: 480px) { .auth-form-wrap { max-width: 100%; } }
+  </style>
+</head>
+<body class="grid-bg">
+<div class="orb orb-1"></div>
+
+<!-- LEFT -->
+<div class="auth-left">
+  <div class="auth-left-bg"><div class="orb-left"></div><div class="orb-left2"></div></div>
+  <a href="login.html" class="auth-brand">CYPR</a>
+  <div class="auth-left-content">
+    <h2>Welcome<br>back to your<br><em>shield</em></h2>
+    <p>Your scan history, safe score, and security insights are waiting for you. Sign in to continue protecting yourself online.</p>
+    <div class="auth-features">
+      <div class="auth-feature">
+        <div class="auth-feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <div class="auth-feature-text"><h4>Instant Threat Detection</h4><p>70+ AV engines check every URL you scan</p></div>
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div class="auth-feature-text"><h4>Your Personal Safe Score</h4><p>Tracks your security habits over time</p></div>
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="auth-feature-text"><h4>Full Scan History</h4><p>All your past scans logged and searchable</p></div>
+      </div>
+    </div>
+    <div class="score-preview">
+      <div class="score-preview-header">
+        <span class="score-preview-title">Your Safe Score</span>
+        <span class="score-preview-num">82</span>
+      </div>
+      <div class="mini-bars">
+        <div class="mini-bar-row"><span class="mini-bar-label">URLs Scanned</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:80%;background:var(--accent)"></div></div></div>
+        <div class="mini-bar-row"><span class="mini-bar-label">Threats Avoided</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:95%;background:var(--green)"></div></div></div>
+        <div class="mini-bar-row"><span class="mini-bar-label">Password Health</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:72%;background:var(--warn)"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="auth-left-foot">© 2025 CYPR Tech. Built to protect.</div>
+</div>
+
+<!-- RIGHT -->
+<div class="auth-right">
+  <div class="auth-form-wrap fade-up d1">
+
+    <div class="auth-form-top">
+      <h1>Sign In</h1>
+      <p>Don't have an account? <a href="signup.html">Create one free →</a></p>
+    </div>
+
+    <div class="form-msg" id="formMsg"></div>
+
+    <!-- Social -->
+    <div class="social-btns">
+      <button class="social-btn" id="googleLoginBtn" onclick="oauthRedirect('google')">
+        <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Google
+      </button>
+      <button class="social-btn" id="githubLoginBtn" onclick="oauthRedirect('github')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        GitHub
+      </button>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-text">or continue with email</div><div class="divider-line"></div></div>
+
+    <div class="form-group">
+      <label class="input-label">Email Address</label>
+      <div class="input-wrap">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <input type="email" class="input-field" id="email" placeholder="you@example.com" autocomplete="email">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="input-label">Password</label>
+      <div class="input-wrap">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <input type="password" class="input-field" id="password" placeholder="Your password" autocomplete="current-password">
+        <button class="input-toggle" id="loginEyeBtn" onclick="togglePwd('password')" type="button" aria-label="Toggle password">
+          <svg id="loginEyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-footer">
+      <label class="remember"><input type="checkbox" id="rememberMeCheck" checked> Remember me</label>
+      <a href="forgotpassword.html" class="forgot">Forgot password?</a>
+    </div>
+
+    <button class="btn btn-accent btn-full" id="loginBtn" onclick="handleLogin()">
+      <div class="btn-spinner" id="loginSpinner"></div>
+      <span id="loginBtnText">Sign In</span>
+    </button>
+
+    <div class="auth-switch">New to CYPR Tech? <a href="signup.html">Create a free account</a></div>
+
+  </div>
+</div>
+
+<script>
+window.onload = async function() {
+    const params = new URLSearchParams(window.location.search);
+    const verifyToken = params.get('verify_token');
+    const sessionExpired = params.get('session_expired');
+    
+    if (sessionExpired === 'true') {
+        showMsg('error', 'Your session has expired. Please sign in again.');
+        window.history.replaceState({}, document.title, window.location.pathname);
+    } else if (verifyToken) {
+        showMsg('success', 'Verifying your security token...');
+        try {
+            const response = await fetch(`${window.CYPR_TECH_API_BASE}/api/user/verify?token=${verifyToken}`);
+            if (response.ok) {
+                const data = await response.json();
+                showMsg('success', 'Verified: ' + data.message);
+                
+                // Set URL to clean login state
+                window.history.replaceState({}, document.title, window.location.pathname);
+            } else {
+                const errorText = await response.text();
+                showMsg('error', 'Error: ' + errorText);
+            }
+        } catch (err) {
+            showMsg('error', 'Verification server is offline.');
+        }
+    }
+};
+
+function togglePwd(id) {
+    const input = document.getElementById(id);
+    const icon = document.getElementById('loginEyeIcon');
+    if (!input) return;
+    const isPassword = input.type === 'password';
+    input.type = isPassword ? 'text' : 'password';
+    if (icon) {
+        icon.innerHTML = isPassword
+            ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+            : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+    }
+}
+
+
+function oauthRedirect(provider) {
+    // Redirect to backend which will forward to Google/GitHub consent screen
+    window.location.href = window.CYPR_TECH_API_BASE + '/api/oauth/' + provider + '/authorize';
+}
+
+
+async function handleLogin() {
+    const identifier = document.getElementById('email').value.trim(); // Yahan se value uthayi
+    const password = document.getElementById('password').value;
+
+    if (!identifier || !password) return showMsg('error', 'Email and Password are required.');
+
+    // ... loading UI code ...
+
+    try {
+        const response = await fetch((window.CYPR_TECH_API_BASE !== undefined ? window.CYPR_TECH_API_BASE : '') + '/api/user/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            // Dhyan se dekho: 'identifier' key likhna zaroori hai
+            body: JSON.stringify({ identifier: identifier, password: password }) 
+        });
+
+        if (response.ok) {
+            const user = await response.json();
+            
+            // Clear existing session from both storages first
+            if (window.CYPR_AUTH) {
+                window.CYPR_AUTH.clearSession();
+            }
+
+            const rememberMe = document.getElementById('rememberMeCheck')?.checked ?? true;
+            const storage = rememberMe ? localStorage : sessionStorage;
+            const now = Date.now().toString();
+
+            // Store session token securely for JWT authentication
+            if (user.sessionToken) {
+                storage.setItem('cm_session_token', user.sessionToken);
+            }
+            // Store user ID AND full profile in storage to prevent stale session leakage
+            storage.setItem('userId', user.id);
+            storage.setItem('cypr_user_id', user.id);
+            const name = user.name || 'User';
+            const init = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+            storage.setItem('cm_user_name', name);
+            storage.setItem('cm_user_email', user.email || '');
+            storage.setItem('cm_user_initials', init);
+            storage.setItem('cm_user_credits', user.credits ?? 5);
+            storage.setItem('cm_user_subscription', user.subscriptionType || 'FREE');
+            storage.setItem('cm_user_score', user.safetyScore || 100);
+            storage.setItem('cm_session_created_at', now);
+            storage.setItem('cm_last_activity', now);
+            storage.setItem('cm_remember_me', rememberMe ? 'true' : 'false');
+            if (user.profilePicUrl || user.avatarSrc) {
+                storage.setItem('cm_user_avatar', user.profilePicUrl || user.avatarSrc);
+            } else {
+                storage.removeItem('cm_user_avatar');
+            }
+            // Clear stale notifications so fresh ones load from activity
+            localStorage.removeItem('cypr_notifications');
+            showMsg('success', `Welcome back, ${user.name}!`);
+            setTimeout(() => { window.location.href = `home.html?id=${user.id}`; }, 1000);
+
+        } else {
+            const errorText = await response.text();
+            if (response.status === 403 && (errorText.toLowerCase().includes("not verified") || errorText.toLowerCase().includes("verification"))) {
+                showMsg('error', 'Account not verified. Redirecting to verification page...');
+                setTimeout(() => {
+                    window.location.href = `verify-email.html?email=${encodeURIComponent(identifier)}`;
+                }, 1500);
+            } else {
+                showMsg('error', 'Error: ' + errorText);
+                resetBtn();
+            }
+        }
+    } catch (err) {
+        showMsg('error', 'Backend server is offline.');
+        resetBtn();
+    }
+}
+
+function resetBtn() {
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = false;
+    const spinner = document.getElementById('loginSpinner');
+    if(spinner) spinner.style.display = 'none';
+    document.getElementById('loginBtnText').textContent = 'Sign In';
+}
+
+function showMsg(type, text) {
+    const el = document.getElementById('formMsg');
+    if(el) {
+        el.className = 'form-msg ' + type;
+        el.textContent = text;
+        el.style.display = 'block';
+    } else {
+        alert(text);
+    }
+}
+</script>
+</body>
+</html>
